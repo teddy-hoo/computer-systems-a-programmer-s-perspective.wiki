@@ -54,7 +54,7 @@ int main()
 ```
 main.c   vector.h
    |
-  \/ 
+  \ / 
 -------------------
 翻译器
 -------------------
@@ -62,13 +62,31 @@ main.c   vector.h
 ----------------
 链接器
 ----------------
-
+     |
+    \ /
 ----------------
 加载器 execve
 ----------------
-
+          / \
+           |
+           |
+           |
 ----------------------
-动态链接器
+动态链接器  加载so文件
 ----------------------
 
 ```
+## 与位置无关的代码（Position-Independent Code）
+
+定义：在不需要对库代码就在可以在任何地址加载和执行的代码，叫PIC。
+
+在.data节中有一个表，叫全局偏移量表（Global Offset Table）。在GOT中每个被这个目标模块引用的全局数据对象和函数的都有一个条目，在加载时，动态链接器会对重定位GOT的每个条目赋值。
+
+```
+        call L1
+L1:
+        popl %ebx                         // ebx contains current PC
+        addl $PROCOFF, %ebx    // ebx points to GOT entry for proc
+        call *(%ebx)                       // call indirect through the GOT
+```
+原文（7.12.2）中还介绍了一种Lazing loading的方式来调用，使用GOT和PLT（Procedure Linkage Table)来实现lazy loading，第一次调用直接将被调用模块的绝对地址写入GOT中个，后续的调用即可直接通过GOT中的地址进行调用。
