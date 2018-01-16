@@ -30,3 +30,4 @@ Welcome to the computer-systems-a-programmer-s-perspective wiki!
 ### I/O
 
 * [文件描述符](./文件描述符)
+* [select多链接server](./select多链接server)
