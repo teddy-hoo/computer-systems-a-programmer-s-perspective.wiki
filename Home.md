@@ -17,5 +17,5 @@ Welcome to the computer-systems-a-programmer-s-perspective wiki!
 
 
 ### 内存
-* [系统调用 VS 库函数](./系统调用 VS 库函数)
+* [系统调用VS库函数](./系统调用VS库函数)
 * [程序运行时内存分布](./程序运行时内存分布)
